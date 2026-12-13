@@ -19,6 +19,11 @@ function checkEntry(line: string): void {
   if (line.includes("\n") || line.trim() === "") {
     throw new Error("line must be a single non-empty line");
   }
+  // The brief asks for a named dish and its one trick, split by a colon.
+  const [dish, trick] = line.split(": ", 2);
+  if (!dish?.trim() || !trick?.trim()) {
+    throw new Error("line must name a dish and its trick, split by ': '");
+  }
 }
 
 checkEntry(LINE);
